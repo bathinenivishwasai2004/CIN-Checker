@@ -2,55 +2,76 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CIN Checker · Indian company and LLP identifiers</title>
-<link rel="stylesheet" href="css/style.css">
-<script type="module" src="js/app.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIN &amp; LLPIN Checker · FileCheck</title>
+  <script type="module" crossorigin src="./assets/index-DppXikgm.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BVyLbuFb.css">
 </head>
 <body>
-<header><div class="wrap bar">
-<div class="brand"><svg viewBox="0 0 36 36" width="36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#125843"/><path d="M9 15h18M8 27h20M12 18v6m6-6v6m6-6v6M8 12l10-5 10 5Z" stroke="white" stroke-width="2" stroke-linejoin="round" fill="none"/></svg>CIN Checker</div>
-<div class="privacy"><span data-icon="lock"></span>Processed locally</div>
-<button id="help" class="plain"><span data-icon="help"></span>How it works</button>
-</div></header>
-<main class="wrap">
-<h1>Check CIN &amp; LLPIN formats</h1>
-<p class="intro">Validate and decode Indian company and LLP identifiers, individually or in bulk.</p>
-<div class="grid">
-<form class="card" id="form">
-<div class="bar"><h2><label for="input">Enter identifiers</label></h2><button type="button" id="sample" class="plain"><span data-icon="spark"></span>Try sample</button></div>
-<p id="hint">One identifier per line. You can mix CINs and LLPINs.</p>
-<div class="editor"><div id="lines" aria-hidden="true">1</div><textarea id="input" wrap="off" spellcheck="false" autocapitalize="characters" aria-describedby="hint count error" placeholder="L17110MH1973PLC019786&#10;AAA-1234"></textarea></div>
-<div class="bar meta"><span id="count"></span><button type="button" id="clear" class="plain">Clear</button></div>
-<p id="error" role="alert"></p>
-<div class="bar actions"><button class="primary"><span data-icon="check"></span>Check identifiers</button><button type="button" id="upload"><span data-icon="upload"></span>Upload .txt</button><input type="file" id="file" accept=".txt,text/plain" hidden></div>
-</form>
-<aside class="card">
-<img src="assets/registry.svg" alt="">
-<h2>Format guide</h2>
-<h3>CIN <small>21 characters</small></h3>
-<code><b>L</b><i>17110</i><em>MH</em><strong>1973</strong><b>PLC</b><i>019786</i></code>
-<p>Listing status, industry, state, year, company type and registration number.</p>
-<hr>
-<h3>LLPIN <small>8 characters</small></h3>
-<code><b>AAA</b>-<i>1234</i></code>
-<p>Three letters, a hyphen and four digits.</p>
-</aside>
-</div>
-<section class="card" id="results" tabindex="-1" aria-labelledby="heading">
-<div class="bar"><h2 id="heading">Results <span id="total">0</span></h2><button id="export" disabled><span data-icon="download"></span>Export CSV</button></div>
-<div id="empty"><span data-icon="list"></span>Your results will appear here after you check identifiers.</div>
-<div id="report" hidden>
-<p id="summary"></p>
-<div class="bar tools"><input id="search" type="search" placeholder="Search identifiers" aria-label="Search identifiers"><select id="filter" aria-label="Filter results"><option value="all">All results</option><option value="valid">Valid</option><option value="invalid">Invalid</option><option value="warning">With warnings</option><option value="duplicate">Duplicates</option><option>CIN</option><option>LLPIN</option></select><select id="sort" aria-label="Sort results"><option value="line">Line order</option><option value="id">Identifier A–Z</option><option value="errors">Invalid first</option></select></div>
-<div id="rows"></div>
-<div class="bar pages"><span id="range" role="status"></span><button id="prev">Previous</button><button id="next">Next</button></div>
-</div></section>
-<footer><span data-icon="info"></span>Format checks only. A valid format does not confirm registration or current status with the Ministry of Corporate Affairs.</footer>
-<div class="sr" role="status" id="announce"></div>
+<header><nav>
+  <div class="brand"><i data-lucide="file-check-2"></i>FileCheck</div>
+  <button id="help" aria-haspopup="dialog"><i data-lucide="book-open"></i>Format guide</button>
+</nav></header>
+<main>
+  <section class="intro">
+    <h1>CIN <span>&amp;</span> LLPIN Checker</h1>
+    <p>Validate Indian company and LLP identifiers, individually or in bulk.</p>
+  </section>
+  <div class="workspace">
+    <form>
+      <div class="bar">
+        <label for="input">Enter identifiers</label>
+        <button type="button" id="sample"><i data-lucide="list-plus"></i>Try example</button>
+      </div>
+      <p id="hint">Paste one CIN or LLPIN per line</p>
+      <div class="editor"><pre aria-hidden="true"></pre><textarea id="input" wrap="off" spellcheck="false" autocapitalize="characters" aria-describedby="hint message" placeholder="L17110MH1973PLC019786&#10;AAA-1234"></textarea></div>
+      <div class="meta"><span id="count"></span><button id="clear" type="reset"><i data-lucide="trash-2"></i>Clear</button></div>
+      <p id="message" role="status"></p>
+      <div class="actions"><button class="primary">Check identifiers<i data-lucide="arrow-right"></i></button><span id="shortcut"><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span></div>
+      <div class="import-box">
+        <input hidden type="file" id="file" accept=".csv,.json">
+        <button type="button" id="import"><i data-lucide="upload"></i>Import CSV or JSON</button>
+        <p id="file-hint">Import replaces the current list and checks it automatically. Up to 5 MB.</p>
+        <p id="file-message" aria-live="polite"></p>
+      </div>
+    </form>
+    <aside aria-label="Identifier breakdown">
+      <div class="bar"><h2>Format breakdown</h2>
+        <div class="switch" role="group" aria-label="Example format">
+          <button aria-pressed="true" data-format="CIN">CIN</button>
+          <button aria-pressed="false" data-format="LLPIN">LLPIN</button>
+        </div>
+      </div>
+      <div id="reference" aria-live="polite"></div>
+    </aside>
+    <section id="results" hidden tabindex="-1" aria-label="Results">
+      <div class="bar"><h2>Results</h2><button id="download"><i data-lucide="download"></i>Export CSV</button></div>
+      <div id="summary"></div>
+      <div class="filters" role="group" aria-label="Filter results">
+        <button aria-pressed="true">All</button><button aria-pressed="false">Valid</button><button aria-pressed="false">Invalid</button><button aria-pressed="false">Review</button><button aria-pressed="false">Duplicates</button>
+      </div>
+      <div class="pager" hidden></div>
+      <div id="rows"></div>
+      <div class="pager" hidden></div>
+      <button id="edit"><i data-lucide="arrow-up"></i>Back to input</button>
+    </section>
+  </div>
+  <footer><span><i data-lucide="lock-keyhole"></i>Your data stays in this browser</span><span>Format only. Check registration separately with the MCA.</span></footer>
 </main>
-<dialog aria-labelledby="guide-title"><form method="dialog"><div class="bar"><h2 id="guide-title">How it works</h2><button>Close</button></div>
-<p>Paste one identifier per line or load a UTF-8 text file. A sample or upload replaces the editor contents. Blank lines are skipped. The limits are 5,000 entries and 200,000 characters.</p>
-<p>Choose Check identifiers or press Ctrl / ⌘ + Enter. Expand a result to see its fields. Valid totals include warnings and duplicates. CSV exports the filtered results across all pages.</p>
-<p>Industry labels use NIC 2008 where a match exists. Older codes may have other meanings. Verify company details with MCA. All processing stays in this tab.</p></form></dialog>
-</body></html>
+<dialog aria-label="Format guide"><div class="bar"><h2>Format guide</h2><button aria-label="Close"><i data-lucide="x"></i></button></div>
+<h3>Import a file</h3>
+<p>For CSV, use one identifier per row or label columns CIN, LLPIN or Identifier. For JSON, use a list of strings or records like <code>{"cin":"L17110MH1973PLC019786"}</code>. Other columns and empty cells are skipped.</p>
+<p>Each successful import replaces the current list. If the file cannot be read, your previous list stays in place. Line numbers refer to the editor. The Duplicates filter shows repeats after the first occurrence.</p>
+<h3>Corporate Identity Number</h3><code>L 17110 MH 1973 PLC 019786</code><p>Read left to right. L means listed and U means unlisted. Next come the industry code, state, incorporation year, company type and registration number.</p>
+<p>Characters 7–8 indicate the registration area. For example, PN maps to Pune in Maharashtra and TZ to Coimbatore in Tamil Nadu. The Registrar of Companies (ROC) shown is inferred from the code. It cannot confirm the current office or the company’s city.</p>
+<details><summary>Company type codes (positions 13–15)</summary>
+<table><thead><tr><th>Code</th><th>Company type</th></tr></thead><tbody id="types"></tbody></table>
+<p>Unrecognized three-letter codes need review. A digit or symbol in these positions makes the format invalid.</p></details>
+<p><strong>When to review a CIN</strong>Check unfamiliar company codes, unusual listed and private combinations, all-zero industry or registration numbers, and years before 1850 against the original record. These are caution flags, not proof of an invalid CIN.</p>
+<p>Suggestions leave your input unchanged. If a line contains several complete identifiers, use the split button to put each on its own line and check them again.</p>
+<h3>LLP Identification Number</h3><code>AAA-1234</code><p>Use three letters, a standard hyphen and four digits. Keep leading zeros. Suggested corrections leave your input unchanged.</p>
+<p>Duplicates are matched after ignoring case and surrounding whitespace. Each repeat points to the first matching line.</p>
+<p>Lowercase letters are accepted. Blank lines are skipped. A valid format does not confirm an existing registration.</p></dialog></body></html>
+
+
+
