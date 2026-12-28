@@ -1,0 +1,1 @@
+{"name":"cin-checker-qa","private":true,"scripts":{"test":"node browsers.mjs"},"devDependencies":{"playwright":"1.62.1","axe-core":"4.14.1"}}

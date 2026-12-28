@@ -23,7 +23,7 @@ flowchart TD
 - validator.js: validateCIN and validateLLPIN return isValid, errors, warnings. Inputs are normalized by parser.
 - decoder.js: decodeCIN and decodeLLPIN return decoded fields after validation.
 - engine.js: processIdentifier(entry), processBatch(text). Returns results and summary.
-- app.js and ui.js are planned for Phase 4 to handle DOM events and rendering.
+- app.js and ui.js handle DOM events and rendering.
 - constants.js: shared immutable references and limits.
 - tests: pure module and integration tests, using no runtime dependencies.
 
@@ -39,7 +39,7 @@ Batch summary contains total, valid, invalid, companies, llps, duplicates, withW
 - Maintainability: pure core modules independent of the DOM.
 - Performance: O(m + n) average time/space, for input length m and row count n.
 - Limits: 5,000 nonblank rows and 200,000 raw characters; test before increasing.
-- Future UI: responsive layout, visible scope disclaimer, per-row reasons and aggregate results.
+- UI: responsive layout, visible scope disclaimer, per-row reasons and aggregate results.
 
 ## Decision log
 Client-side architecture chosen because identifier decoding is deterministic and requires no persistence. Engine module separated from browser controller in Phase 3 for unit testing. Unknown reference codes treated as warnings because code coverage is incomplete. No official registration claim.
@@ -47,3 +47,6 @@ The decoder uses js/nic2008.js for nic2008ReferencePage, a printed page number o
 
 ### Industry fields
 An exact five-digit NIC 2008 lookup gates the industryName and industryReference fields. The decoder uses js/industries.js to group matched subclasses into broader industries. Both fields and nic2008ReferencePage are null for LLPINs and unmatched codes. A consumer should display the reference beside the name. The original industryCode remains available for all valid CINs. Labels are independent of validation and require no network calls.
+
+### Browser interface
+app.js owns the current batch. Edits invalidate old results. Search, filters and sorting operate on a copy of the result list. ui.js renders up to 50 rows at once using text nodes and native details elements. csv.js quotes fields, guards against formula prefixes and exports every matching row in display order. preview.js serves static files on loopback for development. It receives no form submissions.

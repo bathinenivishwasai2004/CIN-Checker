@@ -1,40 +1,46 @@
-# CIN Checker — Phases 1–3
+# CIN Checker
 
-A client-side Indian CIN and LLPIN format checker built with vanilla JavaScript ES modules. The HTML/CSS interface is planned for Phase 4; this package contains the research, architecture, validation and decoding engine, and initial tests.
+Check the format of Indian Corporate Identification Numbers (CINs) and Limited Liability Partnership Identification Numbers (LLPINs). Paste one entry per line or import a UTF-8 text file. All parsing and CSV generation runs in the browser.
 
-## Setup
+**Scope** · Format checks cannot confirm registration, ownership or current status. Consult the [research notes](docs/research.md) for source references and unresolved mappings.
 
-Extract the ZIP contents directly into `D:\Projects\CIN Checker`. Open the folder in VS Code and run:
+![CIN Checker input editor and format guide](docs/media/checker.png)
 
-```powershell
-cd "D:\Projects\CIN Checker"
-node --version
+[Watch or download the 21-second silent walkthrough](docs/media/demo.webm) · [See example results](docs/media/results.png)
+
+## Run locally
+
+Open a terminal in the extracted project directory with Node.js 18 or later installed. No package installation is required for the app or core tests.
+
+```sh
 npm test
+npm start
 ```
 
-Node.js 18+ is needed for tests only; no package installation, backend or database is required.
+Open [the local preview](http://127.0.0.1:4173/). Keep the terminal running and press Ctrl+C to stop. Serve the files over HTTP because opening index.html directly can block JavaScript modules.
 
-## Try the core engine
+## Check a batch
 
-```powershell
-node --input-type=module -e "import {processBatch} from './js/engine.js'; console.log(JSON.stringify(processBatch('L17110MH1973PLC019786\nAAA-1234\nABC'), null, 2))"
-```
+1. Select **Try sample** or upload a .txt file. Both replace the current input. The limits are 5,000 nonblank lines and 200,000 characters.
+2. Select **Check identifiers** or press Ctrl+Enter (Command+Enter on Mac). Expand a row for decoded fields and validation messages.
+3. Search, filter or sort the results. **Export CSV** includes every matching page. Import serial numbers as text in a spreadsheet to retain leading zeros.
 
-## Project layout
+Valid counts include rows with warnings. Invalid rows can also have warnings. Company and LLP totals count only valid formats. Subsequent occurrences of a normalized identifier are marked as duplicates.
 
-- docs/research.md — Phase 1 rules, sources and limitations
-- docs/architecture.md — Phase 2 architectural decisions and data contracts
-- js/ — Phase 3 reference data, parser, validator, decoder, batch engine
-- tests/ — initial automated tests
-- css/, assets/ — reserved for Phase 4
-- ai-chats/ — add original AI conversation exports yourself
-- package.json — the test command, with zero external dependencies
+## Test fixtures
 
-## Scope and next steps
-A format-valid result does not prove that an entity is registered. Unknown state and company type codes trigger warnings. Reference mappings are provisional. Test fixtures are examples, not registry-verified entities.
+Both files contain synthetic examples. Each should produce 2,500 valid and 2,500 invalid rows with no duplicates.
 
-Phase 4: build index.html, CSS, app.js and ui.js. Phase 5: expand coverage and test the UI in browsers. Then deploy and record the demo. Retain the original unedited chat exports and share links for the assessment.
-See [Phase 1 evidence](docs/research.md) for regional codes, ownership ambiguities, the historical year warning and the offline NIC 2008 page index.
+| File | Valid companies | Valid LLPs | Warnings |
+| --- | ---: | ---: | ---: |
+| [Mixed batch](CIN-LLPIN-5000.txt) | 1,250 | 1,250 | 0 |
+| [All 12 company codes](CIN-LLPIN-5000-All-Types.txt) | 1,800 | 700 | 300 |
 
-## Industry names
-The decoder returns an industry group for each of the 1,304 indexed NIC 2008 codes. For example, U62011MH2024PTC000001 yields Software development (NIC 2008). Display the reference alongside the name because the edition used to issue a CIN can differ. Unmatched codes retain their digits and return null for the name.
+The second file includes 150 valid and 150 invalid examples for each supported company code. All FLC entries flag conflicting ownership definitions. Industry labels use NIC 2008 groups for exact code matches. Older codes may carry different meanings.
+
+## Project guide
+
+- [Architecture](docs/architecture.md) describes the browser modules and result fields.
+- [Browser report](docs/phase-5.md) covers automated checks and optional QA dependencies.
+- [Core test report](docs/test-results.txt) records the Node test suite.
+- For static hosting, publish only index.html and the css, assets and js folders. No database, server-side application or API key is required.

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CIN Checker · Indian company and LLP identifiers</title>
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 36 36" width="36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#125843"/><path d="M9 15h18M8 27h20M12 18v6m6-6v6m6-6v6M8 12l10-5 10 5Z" stroke="white" stroke-width="2" stroke-linejoin="round" fill="none"/></svg>CIN Checker</div>
+<div class="privacy"><span data-icon="lock"></span>Processed locally</div>
+<button id="help" class="plain"><span data-icon="help"></span>How it works</button>
+</div></header>
+<main class="wrap">
+<h1>Check CIN &amp; LLPIN formats</h1>
+<p class="intro">Validate and decode Indian company and LLP identifiers, individually or in bulk.</p>
+<div class="grid">
+<form class="card" id="form">
+<div class="bar"><h2><label for="input">Enter identifiers</label></h2><button type="button" id="sample" class="plain"><span data-icon="spark"></span>Try sample</button></div>
+<p id="hint">One identifier per line. You can mix CINs and LLPINs.</p>
+<div class="editor"><div id="lines" aria-hidden="true">1</div><textarea id="input" wrap="off" spellcheck="false" autocapitalize="characters" aria-describedby="hint count error" placeholder="L17110MH1973PLC019786&#10;AAA-1234"></textarea></div>
+<div class="bar meta"><span id="count"></span><button type="button" id="clear" class="plain">Clear</button></div>
+<p id="error" role="alert"></p>
+<div class="bar actions"><button class="primary"><span data-icon="check"></span>Check identifiers</button><button type="button" id="upload"><span data-icon="upload"></span>Upload .txt</button><input type="file" id="file" accept=".txt,text/plain" hidden></div>
+</form>
+<aside class="card">
+<img src="assets/registry.svg" alt="">
+<h2>Format guide</h2>
+<h3>CIN <small>21 characters</small></h3>
+<code><b>L</b><i>17110</i><em>MH</em><strong>1973</strong><b>PLC</b><i>019786</i></code>
+<p>Listing status, industry, state, year, company type and registration number.</p>
+<hr>
+<h3>LLPIN <small>8 characters</small></h3>
+<code><b>AAA</b>-<i>1234</i></code>
+<p>Three letters, a hyphen and four digits.</p>
+</aside>
+</div>
+<section class="card" id="results" tabindex="-1" aria-labelledby="heading">
+<div class="bar"><h2 id="heading">Results <span id="total">0</span></h2><button id="export" disabled><span data-icon="download"></span>Export CSV</button></div>
+<div id="empty"><span data-icon="list"></span>Your results will appear here after you check identifiers.</div>
+<div id="report" hidden>
+<p id="summary"></p>
+<div class="bar tools"><input id="search" type="search" placeholder="Search identifiers" aria-label="Search identifiers"><select id="filter" aria-label="Filter results"><option value="all">All results</option><option value="valid">Valid</option><option value="invalid">Invalid</option><option value="warning">With warnings</option><option value="duplicate">Duplicates</option><option>CIN</option><option>LLPIN</option></select><select id="sort" aria-label="Sort results"><option value="line">Line order</option><option value="id">Identifier A–Z</option><option value="errors">Invalid first</option></select></div>
+<div id="rows"></div>
+<div class="bar pages"><span id="range" role="status"></span><button id="prev">Previous</button><button id="next">Next</button></div>
+</div></section>
+<footer><span data-icon="info"></span>Format checks only. A valid format does not confirm registration or current status with the Ministry of Corporate Affairs.</footer>
+<div class="sr" role="status" id="announce"></div>
+</main>
+<dialog aria-labelledby="guide-title"><form method="dialog"><div class="bar"><h2 id="guide-title">How it works</h2><button>Close</button></div>
+<p>Paste one identifier per line or load a UTF-8 text file. A sample or upload replaces the editor contents. Blank lines are skipped. The limits are 5,000 entries and 200,000 characters.</p>
+<p>Choose Check identifiers or press Ctrl / ⌘ + Enter. Expand a result to see its fields. Valid totals include warnings and duplicates. CSV exports the filtered results across all pages.</p>
+<p>Industry labels use NIC 2008 where a match exists. Older codes may have other meanings. Verify company details with MCA. All processing stays in this tab.</p></form></dialog>
+</body></html>
