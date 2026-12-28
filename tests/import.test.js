@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {importIdentifiers} from './import.js'
-import {batch} from './checker.js'
+import {importIdentifiers} from '../src/import.js'
+import {batch} from '../src/checker.js'
 const id='L17110MH1973PLC019786'
 const csv=text=>importIdentifiers('a.CSV',text)
 const json=value=>importIdentifiers('a.json',JSON.stringify(value))

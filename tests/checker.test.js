@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {check,batch,formatStatus} from './checker.js'
+import {check,batch,formatStatus} from '../src/checker.js'
 import {cases,cin} from './type-fixtures.js'
 for (const [id,state,roc] of [
  ['L65993PN2007PLC130076','Maharashtra','Pune'],

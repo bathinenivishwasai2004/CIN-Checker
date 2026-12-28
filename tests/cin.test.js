@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {check,batch,formatStatus} from './checker.js'
+import {check,batch,formatStatus} from '../src/checker.js'
 
 const id='L17110MH1973PLC019786'
 const replace=(index,c)=>id.slice(0,index)+c+id.slice(index+1)

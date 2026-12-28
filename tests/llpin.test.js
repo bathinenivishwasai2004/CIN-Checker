@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {check,batch,formatStatus} from './checker.js'
+import {check,batch,formatStatus} from '../src/checker.js'
 
 for(const input of ['AAA-1234',' aaa-0001 ','AaB-0000','ZZZ-9999','AAU-6681','\txyz-0123\u00a0']){
  test('LLPIN format '+input,()=>{

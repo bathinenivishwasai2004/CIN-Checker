@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "test": "node --test checker.test.js llpin.test.js cin.test.js import.test.js",
+    "test": "node --test tests/*.test.js",
     "dev": "vite",
     "build": "vite build --base=./",
     "e2e": "playwright test"

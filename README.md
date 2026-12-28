@@ -1,6 +1,10 @@
 # FileCheck · CIN and LLPIN checker
 
-This branch contains the responsive Vite implementation. Use Node.js 24 and run the following commands from the repository root.
+[Open the live checker](https://bathinenivishwasai2004.github.io/CIN-Checker/)
+
+## Local setup
+
+Use Node.js 24 and run the following commands from the repository root.
 
 ```sh
 npm ci
@@ -18,10 +22,14 @@ npm run e2e
 npm run build
 ```
 
+## Repository layout
+
+- `index.html` contains the page markup.
+- `src/` contains the interface, styles, validation and import logic.
+- `tests/` contains the unit tests, Playwright browser tests and fixtures.
+- `examples/` contains sample CSV and JSON files, including a 150-entry pagination test.
+- `ai-chats/` is reserved for original conversation exports.
+
 ## Deployment
 
-[Open the live checker](https://bathinenivishwasai2004.github.io/CIN-Checker/)
-
 GitHub Pages serves the root of the gh-pages branch. After testing, publish only the contents of the generated `dist/` folder to that branch. Pushing to main alone does not deploy the site.
-
-Earlier implementation files in js, css, tests, qa and docs are retained for reference. The current application uses index.html, main.js, style.css and the root-level validation modules.
