@@ -1,5 +1,7 @@
 # CIN Checker
 
+[Open the live checker](https://bathinenivishwasai2004.github.io/CIN-Checker/) · [Source repository](https://github.com/bathinenivishwasai2004/CIN-Checker)
+
 Check the format of Indian Corporate Identification Numbers (CINs) and Limited Liability Partnership Identification Numbers (LLPINs). Paste one entry per line or import a UTF-8 text file. All parsing and CSV generation runs in the browser.
 
 **Scope** · Format checks cannot confirm registration, ownership or current status. Consult the [research notes](docs/research.md) for source references and unresolved mappings.
@@ -44,3 +46,14 @@ The second file includes 150 valid and 150 invalid examples for each supported c
 - [Browser report](docs/phase-5.md) covers automated checks and optional QA dependencies.
 - [Core test report](docs/test-results.txt) records the Node test suite.
 - For static hosting, publish only index.html and the css, assets and js folders. No database, server-side application or API key is required.
+## Publish an update
+
+GitHub Pages serves the root of the gh-pages branch. Updates to main do not automatically change the live site. After testing and committing changes on main, use these PowerShell commands from the repository root. Inspect the file list before publishing. The push keeps the previous deployment in the branch history and rejects a concurrent update.
+
+```powershell
+git fetch origin gh-pages
+$tree = git ls-tree HEAD -- assets css js index.html | git mktree
+git ls-tree -r --name-only $tree
+$publish = git commit-tree $tree -p origin/gh-pages -m "Update static checker"
+git push origin "${publish}:refs/heads/gh-pages"
+```
