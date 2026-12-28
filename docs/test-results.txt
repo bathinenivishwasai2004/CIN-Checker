@@ -1,0 +1,51 @@
+
+> cin-checker@0.1.0 test
+> node --test
+
+✔ CIN decoding preserves leading zeros (0.7439ms)
+✔ LLPIN data not encoded stays null (0.1828ms)
+✔ unknown codes retain raw value (0.1043ms)
+✔ mixed batch summary and duplicate handling (2.6745ms)
+✔ unknown reference data leaves a warning (0.399ms)
+✔ empty input yields empty batch (0.1246ms)
+✔ maximum supported rows (7.7644ms)
+✔ normalize and trim (0.7938ms)
+✔ blank lines, mixed newlines and physical line numbers (0.6967ms)
+✔ empty input (0.8108ms)
+✔ non-string input (0.3737ms)
+✔ raw length limit (0.1255ms)
+✔ row limit (2.2946ms)
+✔ detect types including malformed candidates (0.2782ms)
+✔ regional CIN codes and OPC (1.8755ms)
+✔ historical records and ambiguous ownership (0.6471ms)
+✔ NIC 2008 index covers the published totals and corrections (12.6352ms)
+✔ ASCII normalization and malformed LLPIN routing (0.249ms)
+✔ every indexed subclass has an edition-labelled industry (9.6521ms)
+✔ no inference from a partial match, a legacy code or an LLPIN (0.2301ms)
+✔ geography and unresolved ownership retain the raw codes (0.2013ms)
+✔ current year, next year and exact raw input limit (0.3797ms)
+✔ CIN L17110MH1973PLC019786 (2.4481ms)
+✔ CIN X17110MH1973PLC019786 (0.2241ms)
+✔ CIN L17110MH9999PLC019786 (0.074ms)
+✔ CIN L17110MH0000PLC019786 (0.1235ms)
+✔ CIN L17110MH1973PLC01978 (0.0897ms)
+✔ CIN L171A0MH1973PLC019786 (0.0677ms)
+✔ CIN L17110M11973PLC019786 (0.0595ms)
+✔ CIN L17110MH19A3PLC019786 (0.0516ms)
+✔ CIN L17110MH1973P1C019786 (0.063ms)
+✔ CIN L17110MH1973PLC01978X (0.1261ms)
+✔ unknown state and company type are warnings (0.7087ms)
+✔ LLPIN AAA-1234 (0.1556ms)
+✔ LLPIN AAA1234 (0.0657ms)
+✔ LLPIN AAA_1234 (0.0346ms)
+✔ LLPIN A1A-1234 (0.0322ms)
+✔ LLPIN AAA-12AB (0.0311ms)
+✔ multiple field errors (0.0673ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 166.9314
