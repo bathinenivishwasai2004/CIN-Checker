@@ -1,8 +1,25 @@
 {
   "name": "cin-checker",
-  "version": "0.1.0",
-  "private": true,
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node --test checker.test.js llpin.test.js cin.test.js import.test.js",
+    "dev": "vite",
+    "build": "vite build --base=./",
+    "e2e": "playwright test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
   "type": "module",
-  "scripts": { "test": "node --test", "start": "node preview.js" },
-  "engines": { "node": ">=18" }
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/source-serif-4": "^6.0.1",
+    "lucide": "^1.96.0",
+    "papaparse": "^5.7.2"
+  }
 }

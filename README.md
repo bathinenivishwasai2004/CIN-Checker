@@ -1,3 +1,26 @@
+# FileCheck · CIN and LLPIN checker
+
+This branch contains the responsive Vite implementation. Use Node.js 24 and run the following commands from the repository root.
+
+```sh
+npm ci
+npm run dev
+```
+
+Paste identifiers or import a CSV or JSON file from [examples](examples). Each successful import replaces the previous list. Expand a row for details, filter repeated entries or export the full batch. Checks run in the browser and do not confirm MCA registration.
+
+## Tests and build
+
+```sh
+npm test
+npx playwright install chromium
+npm run e2e
+npm run build
+```
+
+Publish the contents of `dist/` for this version. The existing Pages site and the documentation below refer to the earlier implementation.
+
+---
 # CIN Checker
 
 [Open the live checker](https://bathinenivishwasai2004.github.io/CIN-Checker/) · [Source repository](https://github.com/bathinenivishwasai2004/CIN-Checker)
@@ -57,3 +80,4 @@ git ls-tree -r --name-only $tree
 $publish = git commit-tree $tree -p origin/gh-pages -m "Update static checker"
 git push origin "${publish}:refs/heads/gh-pages"
 ```
+
